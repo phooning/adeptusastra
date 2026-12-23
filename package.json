@@ -1,0 +1,30 @@
+{
+	"name": "adeptusastra",
+	"version": "0.2.0",
+	"description": "",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22.9"
+	},
+	"scripts": {
+		"start": "tsx --env-file=.env src/index.ts",
+		"test": "node --import tsx --test \"tests/**/*.test.ts\"",
+		"typecheck": "tsc",
+		"lint": "biome check .",
+		"check": "pnpm lint && pnpm typecheck && pnpm test",
+		"qualify": "node --expose-gc --import tsx --env-file-if-exists=.env scripts/qualify.ts"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"dependencies": {
+		"discord.js": "^14.28.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11",
+		"@types/node": "^26.6.12",
+		"tsx": "^4.23.16",
+		"typescript": "^7.1.2"
+	}
+}
