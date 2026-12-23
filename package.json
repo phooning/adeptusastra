@@ -1,10 +1,19 @@
 {
 	"name": "adeptusastra",
-	"version": "1.0.0",
+	"version": "0.2.0",
 	"description": "",
-	"main": "index.js",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22.9"
+	},
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1"
+		"start": "tsx --env-file=.env src/index.ts",
+		"test": "node --import tsx --test \"tests/**/*.test.ts\"",
+		"typecheck": "tsc",
+		"lint": "biome check .",
+		"check": "pnpm lint && pnpm typecheck && pnpm test",
+		"qualify": "node --expose-gc --import tsx --env-file-if-exists=.env scripts/qualify.ts"
 	},
 	"keywords": [],
 	"author": "",
